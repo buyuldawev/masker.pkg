@@ -1,6 +1,6 @@
 {
   "name": "@buyuldawevv/masker",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "A lightweight and flexible number masking utility for JavaScript and TypeScript.",
   "keywords": [
     "number-mask",
