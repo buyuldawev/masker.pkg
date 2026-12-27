@@ -4,16 +4,38 @@ A lightweight and flexible number masking utility for JavaScript and TypeScript 
 
 Easily hide sensitive numeric information such as phone numbers, wallet numbers, account numbers, and other private identifiers.
 
+[![npm version](https://img.shields.io/npm/v/@buyuldawevv/masker?color=green&logo=npm&logoColor=white)](https://www.npmjs.com/package/@buyuldawevv/masker)
+[![npm downloads](https://img.shields.io/npm/dm/@buyuldawevv/masker?color=green&logo=npm&logoColor=white)](https://www.npmjs.com/package/@buyuldawevv/masker)
+[![License](https://img.shields.io/npm/l/@buyuldawevv/masker?color=green)](LICENSE)
+[![GitHub](https://img.shields.io/badge/GitHub-buyuldawev-4a95f7?logo=github&logoColor=white)](https://github.com/buyuldawev)
+
+## Features
+
+- **Flexible masking** — configurable visible characters at the beginning and end.
+- **Custom mask character** — choose your preferred character for hiding sensitive information.
+- **Multiple use cases** — supports phone numbers, wallet numbers, account numbers, and other identifiers.
+- **TypeScript support** — includes type declarations.
+- **Simple API** — minimal configuration and straightforward usage.
+- **Input validation** — validates masking options and input values.
+
 ## Installation
+
+Using npm:
 
 ```bash
 npm install @buyuldawevv/masker
 ```
 
-Or using pnpm:
+Using pnpm:
 
 ```bash
 pnpm add @buyuldawevv/masker
+```
+
+Using yarn:
+
+```bash
+yarn add @buyuldawevv/masker
 ```
 
 ## Usage
@@ -34,7 +56,7 @@ mask("1234567890");
 
 ### Custom Masking
 
-You can customize the number of visible characters and the masking character.
+Customize the number of visible characters and the masking character.
 
 ```typescript
 mask("1234567890123456", {
@@ -70,32 +92,38 @@ mask("1234567890123456", {
 
 ## Options
 
+The `mask` function accepts an optional configuration object.
+
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `start` | `number` | `2` | Number of visible characters at the beginning |
 | `end` | `number` | `2` | Number of visible characters at the end |
 | `maskChar` | `string` | `"*"` | Character used for masking |
 
-## API
-
-### `mask(value, options?)`
-
-Masks a string by hiding a specified number of characters.
-
-**Parameters:**
-
-- `value` (`string`) — The original value.
-- `options` (`MaskOptions`, optional) — Masking configuration.
-
-**Returns:** `string`
-
 ## TypeScript Support
 
-Built with TypeScript and includes type declarations.
+The package is written in TypeScript and includes type declarations.
+
+Import the available types:
 
 ```typescript
-import { mask, type MaskOptions } from "@buyuldawevv/masker";
+import { mask } from "@buyuldawevv/masker";
+import type { MaskOptions } from "@buyuldawevv/masker";
+```
 
+### MaskOptions
+
+```typescript
+interface MaskOptions {
+  start?: number;
+  end?: number;
+  maskChar?: string;
+}
+```
+
+Example:
+
+```typescript
 const options: MaskOptions = {
   start: 3,
   end: 3,
@@ -112,8 +140,27 @@ const result = mask("1234567890", options);
 The function throws an error when:
 
 - The input value is empty.
-- `start` or `end` is not a non-negative integer.
+- `start` is not a non-negative integer.
+- `end` is not a non-negative integer.
 - `maskChar` is not a single character.
+
+## API Reference
+
+### `mask(value, options?)`
+
+Masks a string by hiding a specified number of characters.
+
+| Parameter | Type | Required | Default |
+|---|---|---|---|
+| `value` | `string` | Yes | — |
+| `options` | `MaskOptions` | No | `{}` |
+
+**Parameters:**
+
+- `value` — The original value to be masked.
+- `options` — Optional masking configuration.
+
+**Returns:** `string`
 
 ## Important Note
 
@@ -121,11 +168,23 @@ This package provides visual masking, not cryptographic hashing or encryption.
 
 The original value is not encrypted or securely stored. Masking should not be considered a replacement for proper data protection.
 
-## License
+## Requirements
 
-MIT © [@buyuldawevv](https://www.npmjs.com/~buyuldawevv)
+- Node.js environment or a compatible JavaScript runtime.
+- JavaScript or TypeScript project.
 
-## Packages
+## Author
 
-**Logger:** [@buyuldawevv/logger](https://www.npmjs.com/package/@buyuldawevv/logger)
-**Masker:** [@buyuldawevv/masker](https://www.npmjs.com/package/@buyuldawevv/masker)
+**buyuldawevv**
+
+[![GitHub](https://img.shields.io/badge/GitHub-buyuldawev-4a95f7?logo=github&logoColor=white)](https://github.com/buyuldawev)
+[![npm](https://img.shields.io/badge/npm-%40buyuldawevv-green?logo=npm&logoColor=white)](https://www.npmjs.com/~buyuldawevv)
+[![License](https://img.shields.io/npm/l/@buyuldawevv/masker?color=green&logo=opensourceinitiative&logoColor=white)](LICENSE)
+
+---
+
+<div align="center">
+
+**Simple masking. Protected visibility. Better development.**
+
+</div>
